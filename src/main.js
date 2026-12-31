@@ -4,7 +4,7 @@
   const testing=opts.get('debug')==='1';
   const seed=()=>testing?(Number(opts.get('seed'))||1):Math.floor(Math.random()*4294967296);
   let s=Game.create(seed(),'menu'),last=null,acc=0,mute=false,audio,priorSignal=0,priorMood=false;
-  const keys=new Set(),p={x:-1,y:-1,down:false,drag:null,id:null,pan:false};
+  const keys=new Set(),p={x:-1,y:-1,down:false,drag:null,id:null};
   const step=1/60;
   const tones={pedal:[105,64,.08],click:[550,310,.06],ok:[490,820,.15],alert:[730,450,.21],
     horn:[199,147,.45],miss:[240,92,.18],dog:[490,670,.22],hit:[190,800,.21],lost:[350,63,.7],won:[360,980,.6]};
@@ -25,7 +25,7 @@
   }
   function toggleSound(){mute=!mute;UI.audioButton(mute);unlock();beep('click');}
   function cancel(){
-    p.id=p.drag=null;p.down=false;p.pan=false;p.stroke=0;Game.cancelHold(s);
+    p.id=p.drag=null;p.down=false;p.stroke=0;Game.cancelHold(s);
   }
   function release(){cancel();keys.clear();s.look=s.pan;last=null;acc=0;}
   function start(){
@@ -96,9 +96,7 @@
   $('help').onclick=()=>{$('guide').hidden=false;$('closeHelp').focus();};
   $('closeHelp').onclick=()=>{$('guide').hidden=true;$('help').focus();};
   document.querySelectorAll('[data-view]').forEach(el=>el.onclick=()=>view(el.dataset.view));
-  $('pedal').onclick=()=>{unlock();Game.gas(s);};
-  const nudge=d=>{if(s.phase==='driving'&&s.view==='cabin'&&!Render.busy){s.look=Math.max(-1,Math.min(1,s.look+d*.42));display();}};
-  $('panLeft').onclick=()=>nudge(-1);$('panRight').onclick=()=>nudge(1);
+  $('pedal').onclick=()=>Game.gas(s);
   $('fight').onclick=fight;
   $('action').onclick=()=>local($('action').dataset.action);
   function point(e){
@@ -108,12 +106,7 @@
   world.addEventListener('pointerdown',e=>{
     if(s.phase!=='driving'||Render.busy||s.defending||!e.isPrimary||e.button!==0)return;
     point(e);const id=Render.hit(p)?.id;
-    if(!id){
-      if(e.pointerType==='touch'&&s.view==='cabin'){
-        world.setPointerCapture(e.pointerId);p.down=true;p.pan=true;p.prevX=p.x;p.prevY=p.y;s.look=s.pan;
-      }
-      return;
-    }
+    if(!id)return;
     world.setPointerCapture(e.pointerId);
     p.down=true;p.id=id;p.prevX=p.x;p.prevY=p.y;p.stroke=0;
     p.drag=/^(?:wire\d|plug\d|spare\d|toy|bed|can)$/.test(id)?id:null;
@@ -124,8 +117,7 @@
   world.addEventListener('pointermove',e=>{
     if(!e.isPrimary)return;
     point(e);
-    if(p.pan&&p.down){s.look=Math.max(-1,Math.min(1,s.look-(p.x-p.prevX)/220));p.prevX=p.x;p.prevY=p.y;return;}
-    if(s.view==='cabin'&&!p.down&&!Render.busy&&e.pointerType!=='touch'){
+    if(s.view==='cabin'&&!p.down&&!Render.busy){
       s.look=Math.max(-1,Math.min(1,(p.x-320)/265));
     }
     if(!p.down)return;
@@ -141,7 +133,7 @@
   });
   world.addEventListener('pointerup',e=>{
     if(!p.down||!e.isPrimary)return;
-    point(e);if(p.pan){cancel();return;}const target=Render.hit(p)?.id;
+    point(e);const target=Render.hit(p)?.id;
     if(p.drag&&target&&p.drag!==target&&p.drag!=='can')local(target);
     cancel();
   });

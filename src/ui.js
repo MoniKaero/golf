@@ -36,8 +36,6 @@ window.UI=(()=>{
     a.setProperty('--value',Math.min(100,Math.round(p))+'%');
     a.setProperty('--tint',tint);
   }
-  const touch=()=>matchMedia('(any-pointer:coarse)').matches||matchMedia('(max-width:760px) and (orientation:portrait)').matches;
-  function mobileText(v){return touch()?v.replace(/\s*\[(?:[A-Z]|Tab)\]/g,'').replace(/Мышь или ← → для осмотра • Пробел — газ/g,'Свайп или ← → для осмотра • Газ — кнопка').replace(/Зажми кнопку мыши и протри/g,'Проведи пальцем и протри').replace(/Нажимай пробел/gi,'Нажимай «Газ»').replace(/Жми пробел/gi,'Жми «Газ»'):v;}
   function prompt(s){
     const f=s.fault,e=s.event?.type,v=s.view;
     if(v==='road'&&e==='bump')return ['Кочка впереди!  '+s.event.remaining.toFixed(1)+' с','Держись!','bump'];
@@ -100,7 +98,6 @@ window.UI=(()=>{
       $('result').hidden=!['lost','won'].includes(s.phase);
       if(!$('result').hidden)showResult(s);
     }
-    $('stage').dataset.view=s.view;
     if(s.phase!=='driving')return;
     say('speed',Math.round(s.speed));say('fuel',Math.ceil(s.fuel));say('remaining',Math.ceil(s.remaining)+' м');
     say('gap',Math.ceil(s.gap)+' м');say('comfort',Math.round(s.comfort));say('stock',s.bottles);
@@ -121,10 +118,10 @@ window.UI=(()=>{
     $('aim').hidden=!hook||(!s.defending&&!!s.bottles);
     $('track').hidden=!s.bottles;
     $('track').querySelector('i').style.left=s.target*100+'%';
-    say('aimText',s.bottles?(touch()?'Нажми «Бросить» в зелёной зоне':'F в зелёной зоне'):'Запас пуст! Оторвись на 25 м');
+    say('aimText',s.bottles?'F в зелёной зоне':'Запас пуст! Оторвись на 25 м');
     const [tip,btn,id]=prompt(s);
     $('cue').className=s.toastTime>0?(s.bad?'bad':'good'):'';
-    say('cue',mobileText(tip));$('cue').hidden=!tip;
+    say('cue',tip);$('cue').hidden=!tip;
     $('action').hidden=!btn;
     if(btn){say('action',btn);$('action').dataset.action=id;}
     document.querySelectorAll('[data-view]').forEach(el=>{
