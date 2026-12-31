@@ -22,7 +22,7 @@
     <h1 class="sr">Симулятор Ярика</h1>
     <button id="help" class="corner"><b>?</b> Как играть</button>
     <button id="start" class="big"><i></i>Начать заезд</button>
-    <div class="shortcut">или нажми <kbd>ПРОБЕЛ</kbd></div>
+    <div class="shortcut"><span class="desktop-hint">или нажми <kbd>ПРОБЕЛ</kbd></span><span class="touch-hint">Нажми «Начать заезд»</span></div>
   </section>
   <section id="game">
     <header>
@@ -39,7 +39,7 @@
       <button id="fight"><kbd>F</kbd> Отбиться</button>
       <div id="aim" hidden><div id="track"><span></span><i></i></div><b id="aimText"></b></div>
     </div>
-    <div id="task"><span id="cue"></span><button id="action" hidden></button></div>
+    <div id="task"><span id="cue"></span><button id="action" hidden></button><div id="mobilePan" aria-label="Обзор салона"><button type="button" id="panLeft" aria-label="Посмотреть влево">← Влево</button><button type="button" id="panRight" aria-label="Посмотреть вправо">Вправо →</button></div></div>
     <nav aria-label="Ракурсы и педаль газа">
       <button data-view="road"><kbd>Tab</kbd>Дорога</button>
       <button data-view="hood"><kbd>E</kbd>Капот</button>
@@ -64,14 +64,14 @@
       <h2>Как играть</h2>
       <p>Доезжай до гаража, пока дед не поймал тебя крюком.</p>
       <dl>
-        <dt>Пробел</dt><dd>Жми в ритме 1–2 раза в секунду. Газ работает на дороге и в салоне вне ремонта.</dd>
+        <dt>Пробел</dt><dd>Нажимай «Газ» или пробел в ритме 1–2 раза в секунду. Газ работает на дороге и в салоне вне ремонта.</dd>
         <dt>E · Капот</dt><dd>Выбери мигающий узел. Соедини цвета, подтяни болты или поймай зелёную зону.</dd>
-        <dt>C · Салон</dt><dd>Осмотрись мышью или стрелками. Проверь приборы и замени перегретый контакт.</dd>
+        <dt>C · Салон</dt><dd>Осмотрись свайпом, кнопками обзора, мышью или стрелками. Проверь приборы и замени перегретый контакт.</dd>
         <dt>V · Тайсон</dt><dd>Погладь мопса, дай воды или верни игрушку. Чем он довольнее, тем выше оценка.</dd>
         <dt>B · Багажник</dt><dd>Бери канистру и удерживай «Долить». Запас бесконечный. Устрани стук для пополнения защиты.</dd>
-        <dt>F · Крюк</dt><dd>Отбей крюк за 5 секунд. Нажми F, затем ещё раз в зелёной зоне. Или оторвись на 25 м.</dd>
+        <dt>F · Крюк</dt><dd>Отбей крюк за 5 секунд. Нажми «Отбиться» (F), затем «Бросить» в зелёной зоне. Или оторвись на 25 м.</dd>
       </dl>
-      <p class="footnote">Tab / Esc — на дорогу · R — заново · M — звук</p>
+      <p class="footnote">Кнопка «Дорога» / Tab / Esc · «Заново» / R · Звук / M</p>
       <button id="closeHelp" class="big">Понятно</button>
     </article>
   </section>
