@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Симулятор Ярика — побег на Golf III</title>
+  <link rel="icon" href="assets/models/golf3.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/repair.js"></script>
+  <script defer src="src/model.js"></script>
+  <script defer src="src/road.js"></script>
+  <script defer src="src/interiors.js"></script>
+  <script defer src="src/workshop.js"></script>
+  <script defer src="src/render.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+<main id="stage" data-phase="menu" aria-label="Симулятор Ярика">
+  <canvas id="world" width="640" height="360" aria-label="Игровая сцена"></canvas>
+  <section id="menu">
+    <h1 class="sr">Симулятор Ярика</h1>
+    <button id="help" class="corner"><b>?</b> Как играть</button>
+    <button id="start" class="big"><i></i>Начать заезд</button>
+    <div class="shortcut">или нажми <kbd>ПРОБЕЛ</kbd></div>
+  </section>
+  <section id="game">
+    <header>
+      <div class="speed metric"><canvas data-icon="speed"></canvas><div><strong id="speed">0</strong><small> км/ч</small><span class="meter" id="pace"></span></div></div>
+      <div class="metric"><canvas data-icon="fuel"></canvas><div><small>БЕНЗИН</small> <b id="fuel"></b><span class="meter" id="tank"></span></div></div>
+      <div class="metric route"><canvas data-icon="flag"></canvas><div><small>ДО ГАРАЖА</small><b id="remaining"></b><span class="meter" id="distance"></span></div></div>
+      <div class="metric"><canvas data-icon="car"></canvas><div><small>ДЕД</small><b id="gap"></b><span class="meter" id="pursuit"></span></div></div>
+      <div class="metric"><canvas data-icon="dog"></canvas><div><small>ТАЙСОН</small><b id="comfort"></b><span class="meter" id="mood"></span></div></div>
+      <div class="metric stock" title="Пустые чекушки для защиты"><canvas data-icon="bottle"></canvas><strong id="stock"></strong></div>
+    </header>
+    <div id="statusLine"><span id="fault"></span><span id="side"></span></div>
+    <div id="danger" hidden>
+      <div id="countdown"></div>
+      <button id="fight"><kbd>F</kbd> Отбиться</button>
+      <div id="aim" hidden><div id="track"><span></span><i></i></div><b id="aimText"></b></div>
+    </div>
+    <div id="task"><span id="cue"></span><button id="action" hidden></button></div>
+    <nav aria-label="Ракурсы и педаль газа">
+      <button data-view="road"><kbd>Tab</kbd>Дорога</button>
+      <button data-view="hood"><kbd>E</kbd>Капот</button>
+      <button data-view="cabin"><kbd>C</kbd>Салон</button>
+      <button data-view="backseat"><kbd>V</kbd>Тайсон</button>
+      <button data-view="trunk"><kbd>B</kbd>Багажник</button>
+      <button id="pedal"><kbd>Пробел</kbd><b>Газ</b><i id="beat"></i></button>
+    </nav>
+  </section>
+  <button id="sound" class="corner" aria-label="Выключить звук"><canvas data-icon="sound"></canvas></button>
+  <section id="result" class="overlay" hidden>
+    <article>
+      <div id="verdict"></div>
+      <h2 id="ending"></h2>
+      <p id="quote"></p>
+      <div id="stats"></div>
+      <button class="big" id="retry"><kbd>R</kbd> Заново</button>
+    </article>
+  </section>
+  <section id="guide" class="overlay" hidden>
+    <article>
+      <h2>Как играть</h2>
+      <p>Доезжай до гаража, пока дед не поймал тебя крюком.</p>
+      <dl>
+        <dt>Пробел</dt><dd>Жми в ритме 1–2 раза в секунду. Газ работает на дороге и в салоне вне ремонта.</dd>
+        <dt>E · Капот</dt><dd>Выбери мигающий узел. Соедини цвета, подтяни болты или поймай зелёную зону.</dd>
+        <dt>C · Салон</dt><dd>Осмотрись мышью или стрелками. Проверь приборы и замени перегретый контакт.</dd>
+        <dt>V · Тайсон</dt><dd>Погладь мопса, дай воды или верни игрушку. Чем он довольнее, тем выше оценка.</dd>
+        <dt>B · Багажник</dt><dd>Бери канистру и удерживай «Долить». Запас бесконечный. Устрани стук для пополнения защиты.</dd>
+        <dt>F · Крюк</dt><dd>Отбей крюк за 5 секунд. Нажми F, затем ещё раз в зелёной зоне. Или оторвись на 25 м.</dd>
+      </dl>
+      <p class="footnote">Tab / Esc — на дорогу · R — заново · M — звук</p>
+      <button id="closeHelp" class="big">Понятно</button>
+    </article>
+  </section>
+</main>
+</body>
+</html>
